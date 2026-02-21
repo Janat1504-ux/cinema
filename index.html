@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahna Ticket | Premium Events</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #4f46e5; --secondary: #f8fafc; --accent: #f59e0b; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--secondary); color: #1e293b; scroll-behavior: smooth; }
+        .montserrat { font-family: 'Montserrat', sans-serif; }
+        .page { display: none; min-height: 100vh; padding-bottom: 120px; }
+        .active-page { display: block; animation: fadeIn 0.4s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .card-white { background: white; border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); transition: 0.3s; }
+        .card-white:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(79, 70, 229, 0.1); }
+        
+        .seat { width: 32px; height: 32px; border-radius: 8px; cursor: pointer; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: bold; }
+        .seat.available { background: #f1f5f9; color: #64748b; }
+        .seat.selected { background: var(--primary); color: white; border-color: var(--primary); }
+        .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px); z-index: 100; align-items: center; justify-content: center; }
+        
+        .promo-gradient { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); }
+    </style>
+</head>
+<body>
+
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 h-16 flex items-center px-6 justify-between">
+        <h1 class="montserrat text-2xl font-black tracking-tighter text-indigo-600">SAHNA<span class="text-amber-500">.</span></h1>
+        <div class="hidden md:flex gap-6 text-sm font-semibold text-slate-600">
+            <a href="#" onclick="showPage('home')">Басты</a>
+            <a href="#about">Біз туралы</a>
+            <a href="#contact">Байланыс</a>
+        </div>
+    </header>
+
+    <div id="home" class="page active-page pt-16">
+        <section class="p-6">
+            <div class="promo-gradient rounded-[32px] p-10 text-white relative overflow-hidden">
+                <div class="relative z-10 max-w-lg">
+                    <span class="bg-white/20 px-3 py-1 rounded-full text-xs font-bold uppercase mb-4 inline-block">Жаңа маусым 2026</span>
+                    <h2 class="montserrat text-4xl md:text-6xl font-black mb-4">ЕҢ ҮЗДІК ШОУЛАР ОСЫНДА</h2>
+                    <p class="text-indigo-100 mb-8">Қазақстандағы және әлемдегі ең ірі іс-шараларға билеттерді бір басу арқылы алыңыз.</p>
+                    <button onclick="showPage('concerts')" class="bg-amber-500 hover:bg-amber-400 text-white px-8 py-4 rounded-2xl font-bold shadow-lg transition">Билеттерді көру</button>
+                </div>
+                <div class="absolute right-[-10%] top-0 opacity-20 text-[200px] font-black pointer-events-none">SAHNA</div>
+            </div>
+        </section>
+
+        <section id="about" class="px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="card-white p-8 text-center">
+                <div class="text-4xl mb-4">⚡</div>
+                <h3 class="font-bold text-xl mb-2">Жылдамдық</h3>
+                <p class="text-slate-500 text-sm">Билетті 1 минут ішінде сатып алыңыз және поштаңызға алыңыз.</p>
+            </div>
+            <div class="card-white p-8 text-center border-t-4 border-indigo-500">
+                <div class="text-4xl mb-4">🛡️</div>
+                <h3 class="font-bold text-xl mb-2">Қауіпсіздік</h3>
+                <p class="text-slate-500 text-sm">Барлық төлемдер банк жүйесі арқылы қорғалған.</p>
+            </div>
+            <div class="card-white p-8 text-center">
+                <div class="text-4xl mb-4">🎭</div>
+                <h3 class="font-bold text-xl mb-2">Таңдау</h3>
+                <p class="text-slate-500 text-sm">100-ден астам концерт, театр және кино премьералары.</p>
+            </div>
+        </section>
+
+        <footer id="contact" class="bg-slate-900 text-white m-6 rounded-[32px] p-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                <div>
+                    <h4 class="montserrat font-black text-xl mb-4">SAHNA.</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed">Біз сізге мәдениет пен өнер әлеміне есік ашамыз. Сапалы қызмет және сенімділік.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 uppercase text-xs tracking-widest text-indigo-400">Байланыс</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>📞 +7 (777) 000 00 00</li>
+                        <li>✉️ support@sahna.kz</li>
+                        <li>📍 Алматы қ., Абай даңғылы, 10</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 uppercase text-xs tracking-widest text-indigo-400">Әлеуметтік желі</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>📸 <a href="https://instagram.com" class="hover:text-amber-500">Instagram</a></li>
+                        <li>📱 <a href="https://telegram.org" class="hover:text-amber-500">Telegram</a></li>
+                        <li>🎥 <a href="https://youtube.com" class="hover:text-amber-500">YouTube</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 uppercase text-xs tracking-widest text-indigo-400">Жұмыс уақыты</h4>
+                    <p class="text-sm text-slate-400">Күн сайын: 09:00 - 22:00<br>Демалыссыз</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <div id="concerts" class="page pt-24 px-6 max-w-7xl mx-auto">
+        <h2 class="montserrat text-3xl font-black mb-8 border-l-8 border-indigo-600 pl-4">КОНЦЕРТТЕР</h2>
+        <div id="concerts-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6"></div>
+    </div>
+
+    <div id="theatre" class="page pt-24 px-6 max-w-7xl mx-auto">
+        <h2 class="montserrat text-3xl font-black mb-8 border-l-8 border-indigo-600 pl-4">ТЕАТР</h2>
+        <div id="theatre-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6"></div>
+    </div>
+
+    <div id="cinema" class="page pt-24 px-6 max-w-7xl mx-auto">
+        <h2 class="montserrat text-3xl font-black mb-8 border-l-8 border-indigo-600 pl-4">КИНО</h2>
+        <div id="cinema-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6"></div>
+    </div>
+
+    <div id="cart" class="page pt-24 px-6 max-w-2xl mx-auto">
+        <h2 class="montserrat text-3xl font-black mb-8">СЕБЕТ</h2>
+        <div id="cart-content" class="space-y-4 mb-8"></div>
+        <div class="card-white p-8">
+            <div class="flex justify-between text-2xl font-black mb-6">
+                <span>Жалпы:</span>
+                <span id="total-price" class="text-indigo-600">0 ₸</span>
+            </div>
+            <button onclick="showPage('register')" class="w-full bg-indigo-600 text-white py-5 rounded-2xl font-bold">Сатып алу</button>
+        </div>
+    </div>
+
+    <div id="register" class="page pt-24 px-6">
+        <div class="max-w-md mx-auto card-white p-8">
+            <h2 class="montserrat text-2xl font-black mb-6 text-center">ТӨЛЕМ</h2>
+            <div class="space-y-4">
+                <input type="text" placeholder="Аты-жөніңіз" class="w-full bg-slate-50 border p-4 rounded-xl outline-none focus:border-indigo-500">
+                <input type="text" placeholder="Карта нөмірі" class="w-full bg-slate-50 border p-4 rounded-xl outline-none">
+                <button onclick="processOrder()" class="w-full bg-indigo-600 text-white py-5 rounded-2xl font-black">Төлемді растау</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="seat-modal" class="modal-bg">
+        <div class="bg-white p-8 rounded-[32px] w-full max-w-md shadow-2xl">
+            <h3 id="modal-title" class="montserrat font-black text-xl mb-2"></h3>
+            <p class="text-indigo-600 font-bold mb-8">Орын таңдаңыз (Қатар: орта)</p>
+            <div class="w-full h-1 bg-slate-200 rounded mb-10 relative">
+                <span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] text-slate-400 font-bold uppercase">Сахна / Экран</span>
+            </div>
+            <div id="seats-grid" class="grid grid-cols-6 gap-3 mb-8"></div>
+            <div class="flex gap-4">
+                <button onclick="closeModal()" class="flex-1 py-4 font-bold text-slate-400">Жабу</button>
+                <button onclick="confirmSeat()" class="flex-1 bg-indigo-600 text-white py-4 rounded-xl font-bold">Себетке қосу</button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="fixed bottom-0 left-0 right-0 h-20 bg-white/80 backdrop-blur-xl border-t border-slate-100 z-50 flex justify-around items-center px-4">
+        <button onclick="showPage('home', this)" class="flex flex-col items-center text-indigo-600">
+            <span class="text-xl">🏠</span><span class="text-[10px] font-bold mt-1">БАСТЫ</span>
+        </button>
+        <button onclick="showPage('concerts', this)" class="flex flex-col items-center text-slate-400">
+            <span class="text-xl">🎤</span><span class="text-[10px] font-bold mt-1">КОНЦЕРТ</span>
+        </button>
+        <button onclick="showPage('theatre', this)" class="flex flex-col items-center text-slate-400">
+            <span class="text-xl">🎭</span><span class="text-[10px] font-bold mt-1">ТЕАТР</span>
+        </button>
+        <button onclick="showPage('cinema', this)" class="flex flex-col items-center text-slate-400">
+            <span class="text-xl">🎬</span><span class="text-[10px] font-bold mt-1">КИНО</span>
+        </button>
+        <button onclick="showPage('cart', this)" class="flex flex-col items-center text-slate-400 relative">
+            <span class="text-xl">🛒</span>
+            <span id="cart-badge" class="absolute -top-1 -right-2 bg-amber-500 text-white text-[10px] px-1.5 rounded-full hidden">0</span>
+            <span class="text-[10px] font-bold mt-1">СЕБЕТ</span>
+        </button>
+    </nav>
+
+    <script>
+        const data = {
+            concerts: [
+                { id: 'c1', name: "Taylor Swift: Eras", price: 85000, img: "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=400" },
+                { id: 'c4', name: "Tomorrowland Fest", price: 120000, img: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400" },
+                { id: 'c5', name: "Bruno Mars Show", price: 58000, img: "https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=400" },
+                { id: 'c6', name: "Adele: Vegas Tour", price: 95000, img: "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=400" },
+                { id: 'c7', name: "Metallica: M72", price: 48000, img: "https://images.unsplash.com/photo-1511192336575-5a79af67a629?w=400" },
+                { id: 'c8', name: "Billie Eilish Tour", price: 52000, img: "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=400" },
+                { id: 'c9', name: "Drake: Blur Tour", price: 88000, img: "https://plus.unsplash.com/premium_photo-1681830630610-9f26c9729b75?w=400" },
+                { id: 'c10', name: "Imagine Dragons", price: 42000, img: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=400" }
+            ],
+            theatre: [
+                { id: 't1', name: "Lion King Musical", price: 45000, img: "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?w=400" },
+                { id: 't2', name: "Swan Lake Ballet", price: 38000, img: "https://images.unsplash.com/photo-1547153760-18fc86324498?w=400" },
+                { id: 't5', name: "Les Misérables", price: 32000, img: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=400" },
+                { id: 't6', name: "Wicked Broadway", price: 42000, img: "https://images.unsplash.com/photo-1460723237483-7a6dc9d0b212?w=400" },
+                { id: 't7', name: "Chicago Show", price: 35000, img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400" },
+                { id: 't8', name: "Harry Potter Play", price: 48000, img: "https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=400" },
+                { id: 't9', name: "Moulin Rouge!", price: 44000, img: "https://images.unsplash.com/photo-1471967183320-ee018f6e114a?w=400" },
+                { id: 't10', name: "Aladdin Musical", price: 40000, img: "https://images.unsplash.com/photo-1503437313881-503a91226402?w=400" }
+            ],
+            cinema: [
+                { id: 'k1', name: "Avatar: Fire & Ash", price: 3500, img: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400" },
+                { id: 'k2', name: "Joker: Folie à Deux", price: 2800, img: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=400" },
+                { id: 'k3', name: "Dune: Part III", price: 4000, img: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=400" },
+                { id: 'k4', name: "Gladiator II", price: 3000, img: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400" },
+                { id: 'k5', name: "Oppenheimer IMAX", price: 4500, img: "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=400" },
+                { id: 'k6', name: "Spider-Man Verse", price: 3000, img: "https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=400" },
+                { id: 'k7', name: "Batman: Part II", price: 3500, img: "https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=400" },
+                { id: 'k8', name: "Interstellar 4K", price: 5000, img: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=400" },
+                { id: 'k9', name: "Avengers: Secret", price: 3200, img: "https://images.unsplash.com/photo-1559570278-eb8d71d06403?w=400" },
+                { id: 'k10', name: "Matrix 2026", price: 2500, img: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400" }
+            ]
+        };
+
+        let cart = [];
+        let selectedItem = null;
+        let selectedSeat = null;
+
+        function showPage(id, el) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+            document.getElementById(id).classList.add('active-page');
+            if(el) {
+                document.querySelectorAll('nav button').forEach(b => b.classList.replace('text-indigo-600', 'text-slate-400'));
+                el.classList.replace('text-slate-400', 'text-indigo-600');
+            }
+            window.scrollTo(0,0);
+        }
+
+        function renderItems(list, containerId) {
+            document.getElementById(containerId).innerHTML = list.map(item => `
+                <div class="card-white p-3 flex flex-col">
+                    <img src="${item.img}" class="h-40 w-full object-cover rounded-xl mb-3">
+                    <h3 class="text-xs font-bold h-8 overflow-hidden">${item.name}</h3>
+                    <p class="text-indigo-600 font-black mb-3">${item.price.toLocaleString()} ₸</p>
+                    <button onclick="openPicker('${item.name}', ${item.price})" class="w-full bg-slate-100 hover:bg-indigo-600 hover:text-white py-3 rounded-lg text-[10px] font-bold uppercase transition">Орын таңдау</button>
+                </div>
+            `).join('');
+        }
+
+        function openPicker(name, price) {
+            selectedItem = { name, price };
+            selectedSeat = null;
+            document.getElementById('modal-title').innerText = name;
+            const grid = document.getElementById('seats-grid');
+            grid.innerHTML = '';
+            for(let i=1; i<=24; i++) {
+                const s = document.createElement('div');
+                s.className = 'seat available';
+                s.innerText = i;
+                s.onclick = () => {
+                    document.querySelectorAll('.seat').forEach(x => x.classList.replace('selected', 'available'));
+                    s.classList.replace('available', 'selected');
+                    selectedSeat = i;
+                };
+                grid.appendChild(s);
+            }
+            document.getElementById('seat-modal').style.display = 'flex';
+        }
+
+        function closeModal() { document.getElementById('seat-modal').style.display = 'none'; }
+
+        function confirmSeat() {
+            if(!selectedSeat) return alert("Орынды таңдаңыз!");
+            cart.push({ name: `${selectedItem.name} (Орын: ${selectedSeat})`, price: selectedItem.price });
+            updateCart();
+            closeModal();
+        }
+
+        function updateCart() {
+            const badge = document.getElementById('cart-badge');
+            badge.innerText = cart.length;
+            badge.classList.toggle('hidden', cart.length === 0);
+            
+            const content = document.getElementById('cart-content');
+            const total = cart.reduce((s, i) => s + i.price, 0);
+            document.getElementById('total-price').innerText = total.toLocaleString() + ' ₸';
+            
+            if(cart.length === 0) {
+                content.innerHTML = '<p class="text-center py-10 text-slate-400">Себет бос</p>';
+            } else {
+                content.innerHTML = cart.map((item, idx) => `
+                    <div class="card-white p-4 flex justify-between items-center text-sm">
+                        <span class="font-bold">${item.name}</span>
+                        <div class="flex items-center gap-4">
+                            <span class="text-indigo-600 font-bold">${item.price.toLocaleString()} ₸</span>
+                            <button onclick="removeItem(${idx})" class="text-red-500">✕</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function removeItem(idx) { cart.splice(idx,1); updateCart(); }
+
+        function processOrder() {
+            if(cart.length === 0) return alert("Себет бос!");
+            alert("Сатып алу сәтті аяқталды! Билеттер почтаңызға жіберілді.");
+            cart = []; updateCart(); showPage('home');
+        }
+
+        renderItems(data.concerts, 'concerts-list');
+        renderItems(data.theatre, 'theatre-list');
+        renderItems(data.cinema, 'cinema-list');
+    </script>
+</body>
+</html>
